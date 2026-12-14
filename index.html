@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><link rel="icon" href="assets/idle1.png"><title>Farming · Thung lũng Sông Lam</title><link rel="stylesheet" href="style.css?v=a5ed81c6f8"></head>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><link rel="icon" href="assets/idle1.png"><title>Farming · Thung lũng Sông Lam</title><link rel="stylesheet" href="style.css?v=00bd684737"></head>
 <body>
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
 <symbol id="heart" viewBox="0 0 16 15"><path fill="#431c25" d="M2 1h5v1h2V1h5v2h2v5h-2v2h-2v2h-2v2H6v-2H4v-2H2V8H0V3h2z"/><path fill="#b42637" d="M2 3h4v1h4V3h4v5h-2v2h-2v2H6v-2H4V8H2z"/><path fill="#ff5546" d="M2 3h4v1h4V3h3v4h-2v2H9v2H7V9H5V7H2z"/><path fill="#fff4ce" d="M3 4h3v1H4v1H3z"/></symbol>
@@ -6,7 +6,7 @@
 </svg>
 <main id="game" aria-label="Sông Lam"></main>
 <div id="overlay"></div><section id="life" role="button" tabindex="0" aria-label="Mở hồ sơ nhân vật"><div class="portrait"><img id="face" alt=""><b id="level">Cấp 1</b></div><div id="bars"><div class="name">Lữ khách<div id="hearts"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></div></div><div class="meter hp"><i></i><span></span></div><div class="meter mp"><i></i><span></span></div><div class="meter xp"><i></i><span></span></div></div>
-<div id="count"><svg><use href="#gem"/></svg><b>00</b><em id="gel"></em><em id="point"></em></div></section>
+<div id="count"><svg><use href="#gem"/></svg><b>00</b><em id="gel"></em><em id="point"></em><button id="fxKey" title="Bộ sưu tập PixelFX · G">✦ FX</button></div></section>
 <nav><button id="cast" aria-label="Ném Boomerang" title="Ném Boomerang (J)">
 <svg viewBox="0 0 32 32"><path d="M5 4l12 4 10 16-4 4-11-14-9-5Z" stroke="#321e17" stroke-width="4" stroke-linejoin="round"/><path d="M5 4l12 4 10 16-4 4-11-14-9-5Z" fill="#da7a2a"/><path d="M5 4l12 4 10 16-2 1-10-14L4 7Z" fill="#ffda75"/><path d="M10 6L8 11M14 7l-2 6M21 17l-4 3M23 20l-4 3" stroke="#41d6bf" stroke-width="2"/></svg><kbd>J</kbd></button>
 <button id="fire" aria-label="Hỏa cầu" title="Hỏa cầu (K)"><img alt=""><kbd>K</kbd></button>
@@ -18,8 +18,7 @@
 <dialog id="book" aria-label="Sổ hành trình"><header><strong>Sổ hành trình</strong><small>Sông Lam · 5 người</small><button aria-label="Đóng" id="close">×</button></header>
 <div id="tabs"></div><article></article><footer></footer></dialog>
 <div id="guide" role="button" tabindex="0" aria-live="polite">Đang tải thung lũng…</div>
-<button id="saveShortcut" title="Tổ đội và bản lưu cá nhân" aria-label="Tổ đội và bản lưu cá nhân"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17a4.5 4.5 0 0 1-.1-9 7.5 7.5 0 0 1 14.6 1.2 4 4 0 0 1-.5 7.8M12 12v9m-4-5 4-4 4 4"/></svg>Bản lưu</button>
 <button id="wide" title="Toàn màn hình" aria-label="Toàn màn hình"><svg viewBox="0 0 24 24" fill="none" stroke="#ffe5a9" stroke-width="2.5"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 
 <div id="loading"><img alt="" src="assets/idle1.png"><b>Thung lũng Sông Lam</b><span>Đang mở nông trại…</span></div>
-<script type="module">import('./farming.js?v=d60ff10416').catch(e=>{console.error(e);document.querySelector('#loading span').textContent='Chưa mở được game. Hãy tải lại trang bằng trình duyệt hỗ trợ WebGL 2.'})</script></body></html>
+<script type="module">import('./farming.js?v=1b50e21355').catch(e=>{console.error(e);document.querySelector('#loading span').textContent='Chưa mở được game. Hãy tải lại trang bằng trình duyệt hỗ trợ WebGL 2.'})</script></body></html>

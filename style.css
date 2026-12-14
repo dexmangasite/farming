@@ -227,11 +227,6 @@ dialog footer{color:#b5bfa8;font-size:12px;background:#171c18;padding:10px 18px}
 #saves #who{overflow-wrap:anywhere}
 @media(max-width:540px){#wide{right:12px;bottom:267px;width:36px;height:36px}}
 @media(max-height:500px){#wide{right:10px;bottom:112px;width:33px;height:33px}}
-#saveShortcut{position:fixed;z-index:3;display:flex;gap:5px;align-items:center;right:64px;bottom:130px;padding:7px 9px;height:39px;width:auto;border:1px solid #ffda93;border-radius:6px;background:#271f19ed;color:#ffe5a9;font:700 12px system-ui;box-shadow:0 2px 4px #171d1499}
-#saveShortcut svg{width:20px;height:20px}
-.overlook #saveShortcut{display:none}
-@media(max-width:540px){#saveShortcut{right:12px;bottom:309px;width:36px;height:36px;padding:7px;font-size:0;gap:0}}
-@media(max-height:500px){#saveShortcut{right:49px;bottom:112px;height:33px}}
 
 
 /* Sông Lam · copper trim and deep pine */
@@ -252,7 +247,7 @@ summary{cursor:pointer;color:#f8d38b}
 #menu::backdrop{background:linear-gradient(#0a19185c,#1326248c);backdrop-filter:blur(3px)}
 #menu[data-mode=title],#menu[data-mode=main]{background:none;box-shadow:none;border:0;width:min(540px,98vw);padding:20px 8px}
 #menu[data-mode=title]::backdrop,#menu[data-mode=main]::backdrop{background:radial-gradient(ellipse at center,#182d1e54,#0c1919a8);backdrop-filter:blur(1px)}
-.intro :is(#life,#dock,#place,#ribbon,#vitals,#guide,#meter,#note,#pad,#action,#fold,#saveShortcut,#zoom,#wide,#dash,#overlay,nav,#walking,#trader,#tend){visibility:hidden}
+.intro :is(#life,#dock,#place,#ribbon,#vitals,#guide,#meter,#note,#pad,#action,#fold,#zoom,#wide,#dash,#overlay,nav,#walking,#trader,#tend){visibility:hidden}
 #intro{font:900 23px/1.2 system-ui;color:#ffe6a2;text-shadow:0 3px #432b19;letter-spacing:-.5px;margin-bottom:16px}
 .crest{display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:.23em;font:bold 16px system-ui;color:#fff2c8;text-shadow:2px 2px #3a2810}
 .crest img{width:36px;height:40px;object-fit:contain;filter:drop-shadow(2px 3px #432815)}
@@ -377,7 +372,7 @@ body.touch #action{right:max(90px,calc(env(safe-area-inset-right) + 84px));botto
  body.touch #pad{bottom:calc(var(--safe) + 128px);transform:scale(.87);transform-origin:left bottom}
  body.touch #dash{bottom:calc(var(--safe) + 141px);right:10px}
  body.touch #action{bottom:calc(var(--safe) + 137px);right:71px;border-radius:50%;width:57px;height:57px}
- #saveShortcut{bottom:318px}#wide{bottom:276px}#zoom{bottom:232px}
+ #wide{bottom:276px}#zoom{bottom:232px}
  #note{bottom:252px;font-size:11px}
  #meter{bottom:calc(var(--safe) + 129px);left:44%}
  #hint{font-size:10px}
@@ -408,7 +403,7 @@ body.touch #action{right:max(90px,calc(env(safe-area-inset-right) + 84px));botto
  #intro{margin-bottom:8px}
  .crest img{height:20px}
  .tagline{margin-bottom:4px;font-size:11px}
- #saveShortcut{font-size:0;gap:0;padding:5px}
+ 
  .dressing{padding:4px 0}
  .vendor{max-height:110px}
 }
@@ -418,7 +413,7 @@ body.touch #action{right:max(90px,calc(env(safe-area-inset-right) + 84px));botto
  #ribbon button{font-size:10px}
  #meter{top:56px}#fold{left:calc(50% + 105px)}
  body.touch #action{right:10px;bottom:66px;height:35px}
- #wide{bottom:115px}#saveShortcut{bottom:115px}#zoom{bottom:157px}
+ #wide{bottom:115px}#zoom{bottom:157px}
 }
 #friends{width:min(388px,95vw);line-height:1.4}
 #friends article{display:grid;gap:12px;padding:16px;overflow:auto}
@@ -500,7 +495,7 @@ body.touch #action{right:max(90px,calc(env(safe-area-inset-right) + 84px));botto
  #menu[data-mode=main] #menuBody{width:42%}
 }
 /* Giao diện cổ điển. Chân dung là nút thu gọn và mở rộng. */
-.classic :is(#ribbon,#fold,#quick,#saveShortcut,#zoom,#wide,#meter,.direction,.estate,.portalLabel),
+.classic :is(#ribbon,#fold,#quick,#zoom,#wide,#meter,.direction,.estate,.portalLabel),
 .classic .neighbor.self:not(.emoting){display:none!important}
 .classic #crew>:not(output),.classic #crew:not(:has(output:not(:empty))){display:none!important}
 .classic #dock{bottom:max(14px,env(safe-area-inset-bottom))}
@@ -565,3 +560,48 @@ body.touch #action{right:max(90px,calc(env(safe-area-inset-right) + 84px));botto
  #friends article{padding:10px 16px}
  #friends :is(input,select,button){padding:7px}
 }
+#count #fxKey{font:850 12px system-ui;height:21px;min-width:38px;width:auto;background:#334237;border:1px solid #a99255;border-radius:4px;box-shadow:none;color:#ffdf8c;padding:0 5px;cursor:pointer}
+#count #fxKey:hover{background:#6d5229}
+#pixelBook{width:min(760px,95vw);max-height:94dvh;background:#1b261f}
+#pixelBook header{flex-shrink:0}
+#pixelBook header button{margin-left:auto;font-size:19px;line-height:1}
+#pixelBook article{display:grid;grid-template-columns:minmax(155px,31%) 1fr;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:14px;overflow:auto;height:min(510px,79dvh);max-height:none}
+#pixelBook :is(input,select){width:100%;min-width:0;box-sizing:border-box;background:#111d16;border:1px solid #86714c;border-radius:4px;color:#ffedbf;font:600 14px system-ui;padding:9px;user-select:text;touch-action:manipulation}
+.fxFilters,.fxRight,.fxList{display:flex;flex-direction:column;min-width:0;gap:6px}
+.fxList{overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-color:#987542 #111d16}
+.fxList button{text-align:left;flex-shrink:0;border-color:#4b5142;background:#29332b;font-size:13px}
+.fxList button.chosen{background:#645031;border-color:#ffcc72;color:#fff6d2}
+.fxRight{grid-column:2;grid-row:1/3;gap:11px}
+.fxStage{position:relative;flex:1;min-height:104px;overflow:hidden;background:radial-gradient(ellipse at 50% 67%,#364646,#132220 57%,#0a1313);border-radius:6px;border:1px solid #6b6341}
+.fxStage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.fxCaption,.fxButtons,.fxRight label{display:flex;align-items:center;gap:7px;justify-content:space-between}
+.fxCaption b{font-size:17px;color:#ffe598}
+.fxRight label{font-size:13px;white-space:nowrap}
+#pixelBook #fxTrigger{width:auto;flex:1}
+.fxButtons button{flex:auto;padding:9px 5px}
+.fxRight small{font:500 12px/1.35 system-ui;color:#cbcfbd}
+@media(max-width:590px) and (orientation:portrait){
+ #pixelBook article{display:flex;flex-direction:column;padding:9px;gap:8px;height:min(730px,82dvh)}
+ .fxFilters{flex-direction:row}
+ .fxList{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:74px;align-content:start}
+ .fxRight{gap:6px}
+ .fxStage{min-height:min(24dvh,198px)}
+ .fxList button{font-size:12px;line-height:1.2;min-height:37px;padding:6px}
+ .fxCaption b{font-size:14px}
+ #pixelBook :is(input,select){font-size:16px;padding:6px}
+ .fxButtons button{font-size:13px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #pixelBook article{height:77dvh;padding:7px 10px;gap:5px}
+ #pixelBook header{padding:5px 10px}
+ .fxRight>small{display:none}
+ .fxRight{gap:5px}
+ #pixelBook :is(button,input,select){padding:5px 8px;font-size:13px}
+ .fxStage{min-height:83px}
+}
+
+@media(max-height:450px) and (orientation:landscape){#meter{top:auto;bottom:4px;left:6px;right:auto}}
+#pixelBook #fxQuery{min-width:0}
+#pixelBook .fxList{grid-auto-rows:max-content}
+#pixelBook .fxStage canvas{pointer-events:none}
+#fxKey:focus-visible{outline:2px solid white}

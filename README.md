@@ -29,6 +29,12 @@ Dùng trình duyệt hỗ trợ WebGL 2. Đồ họa HD‑2D dùng sprite pixel 
 
 Tiến độ tự lưu trên máy chủ theo từng nhà. Khi mất kết nối, game chờ kết nối lại vào cùng thế giới. Tải bản dự phòng cá nhân ở mục Tổ đội · Tài khoản. Tệp này chỉ dùng để lưu trữ.
 
+## Hiệu ứng
+
+Mở **✦ FX** cạnh số ngọc hoặc nhấn **G** để tìm và xem 244 hiệu ứng thuộc 21 nhóm. Bấm **Phát ngay** để bạn bè gần đó cùng thấy, hoặc gắn một hiệu ứng vào nhảy, né, dùng chiêu tốn mana, làm ruộng hay lên cấp. Máy chủ lưu lựa chọn theo từng nhân vật. Nút **Gỡ** bỏ hiệu ứng cá nhân. Mỗi nhân vật có thể phát tối đa một lần trong 1,6 giây. Trình duyệt tải thư viện khi mở bảng hoặc thấy hiệu ứng cá nhân ở gần.
+
+16 hiệu ứng từ [PixelFX](https://github.com/patch-gg/pixelfx/tree/5294518ce7c72e48b6100a744596e0acf57f2826) của Patch được dựng thành 256 khung hình. Mỗi trình duyệt phát các lớp hiệu ứng dựa trên cùng trạng thái do máy chủ gửi. Chọn **B** để chuyển sang chiến đấu, dùng hai nguyên tố khác nhau trong 3 giây để ghép chiêu. Gieo hạt, tưới, bón nhớt, cây chín và thu hoạch có dấu hiệu riêng trên ô ruộng. [Giấy phép MIT](PIXELFX-LICENSE.txt) và [ghi công](PIXELFX-NOTICE.md).
+
 ## Tài nguyên
 
 - Three.js r180 theo [giấy phép MIT](THREE-LICENSE.txt).

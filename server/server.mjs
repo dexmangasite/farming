@@ -1,3 +1,11 @@
+// server/start.mjs
+import { WebSocketServer } from "ws";
+import { createServer } from "node:http";
+import { createHash as createHash2, timingSafeEqual } from "node:crypto";
+
+// server/players.json
+var players_default = [["Player", "a855db4267100344f526bcb98a8496efc3d8dda500bfb30ed18813c71500d7b0"], ["Player 1", "5cf00ff42103e3b22b6674349d22f5be89538a95d01ddea162f06d0876df86f1"], ["Player 2", "18aa09174322b7f68dbac11d4ca33d693ad3426d408f3dd9a00f5bfc35fab31c"], ["Player 3", "84a61157b5e46985675f333d643b1a39d7c8ef77b3df8423a51f9f60657d2335"], ["Player 4", "7b1c16855058e0c51886430cfd187827fcdd6422d1f13bdda6346606dc430bc9"]];
+
 // config.mjs
 var rules = {
   cap: 20,
@@ -108,14 +116,6 @@ var treasures = {
   shelf: [0, "pyro", "wisdom", "roots"]
 };
 var errands = [["cellar", "M\u1EDF r\u01B0\u01A1ng \u1EDF t\u1EA7ng h\u1EA7m", 1, 18], ["read", "H\u1ECDc t\u1EEB b\xED k\xEDp", 1, 20], ["iron", "Khai th\xE1c qu\u1EB7ng s\u1EAFt", 5, 60], ["peak", "Leo l\xEAn \u0111\u1ED3i Ba V\xEC", 1, 25]];
-
-// server/start.mjs
-import { WebSocketServer } from "ws";
-import { createServer } from "node:http";
-import { createHash as createHash2, timingSafeEqual } from "node:crypto";
-
-// server/players.json
-var players_default = [["Player", "a855db4267100344f526bcb98a8496efc3d8dda500bfb30ed18813c71500d7b0"], ["Player 1", "5cf00ff42103e3b22b6674349d22f5be89538a95d01ddea162f06d0876df86f1"], ["Player 2", "18aa09174322b7f68dbac11d4ca33d693ad3426d408f3dd9a00f5bfc35fab31c"], ["Player 3", "84a61157b5e46985675f333d643b1a39d7c8ef77b3df8423a51f9f60657d2335"], ["Player 4", "7b1c16855058e0c51886430cfd187827fcdd6422d1f13bdda6346606dc430bc9"]];
 
 // pack.mjs
 var CUR = 45;
@@ -1608,6 +1608,8 @@ function member(s, i) {
     i,
     p: s.p,
     lv: s.lv,
+    style: s.style ?? null,
+    showFx: s.showFx && s.time - s.showFx.start < 4 ? s.showFx : null,
     workPose: s.workPose,
     disc: s.disc,
     flame: s.flame,
@@ -1620,7 +1622,7 @@ function member(s, i) {
 }
 var actions = ["jump", "dash", "tend", ...Object.keys(skills)];
 var pick = (s, keys2) => Object.fromEntries(keys2.split(" ").map((k) => [k, s[k]]));
-var personal = "explore bag p cat lv xp points money skills quest won round kills gel crop gems found remote jumped fireKill win crossed jumps";
+var personal = "explore bag p cat lv xp points money skills quest won round kills gel crop gems found remote jumped fireKill win crossed jumps style";
 var local = "gold seeds rare harvest wet planted slot seed seen wave raid chests defended";
 var shared = "time cows enemies drops";
 function room(walls2, users, saved2) {
@@ -1696,6 +1698,10 @@ function room(walls2, users, saved2) {
     states[i].effects = [];
     states[i].disc = states[i].flame = null;
   }
+  function flash(s, id, at2 = s.p) {
+    if (s.showFx && s.time - s.showFx.start < 1.6) return;
+    s.showFx = { id, x: at2.x, z: at2.z, start: s.time };
+  }
   function tick(dt) {
     if (!online.size) return;
     for (const g of first.drops) if (g.wait > 0) g.wait = Math.max(0, g.wait - dt);
@@ -1737,8 +1743,11 @@ function room(walls2, users, saved2) {
             }
           }
         }
+        const beforeJump = s.jumps, beforeDash = s.evade || 0, beforeMP = s.p.mp, beforeLevel = s.lv;
         games[i].step(dt, input);
         rewards(s);
+        const style = s.style;
+        if (style && (style.on === "jump" && s.jumps > beforeJump || style.on === "dash" && s.evade > beforeDash || style.on === "skill" && s.p.mp < beforeMP - 0.5 || style.on === "level" && s.lv > beforeLevel)) flash(s, style.id);
         const markers = [[-3, 0], [103, -89], [-85, 32], [-60, 98], [26, 8]];
         markers.forEach(([x, z], j) => {
           if (!s.land.chests.includes(j) && range(s.p, { x, z }) < 1.32) {
@@ -1763,6 +1772,23 @@ function room(walls2, users, saved2) {
   function command(i, m) {
     if (!online.has(i) || !m || typeof m !== "object") return;
     const s = states[i], l = s.land, u = inputs[i], k = m.k;
+    if (m.op === "style") {
+      if (!Number.isInteger(k) || k < 0 || k >= 244) return;
+      if (m.on === "play") {
+        flash(s, k);
+        return;
+      }
+      if (m.on === "off") {
+        s.style = null;
+        s.showFx = null;
+        return;
+      }
+      if (["jump", "dash", "skill", "farm", "level"].includes(m.on)) {
+        s.style = { id: k, on: m.on };
+        flash(s, k);
+      }
+      return;
+    }
     if (m.op === "interact") {
       s.path = null;
       u.x = u.z = 0;
@@ -1830,6 +1856,7 @@ function room(walls2, users, saved2) {
         else {
           n++;
           revision++;
+          if (s.style?.on === "farm" && n === 1) flash(s, s.style.id, spot(Math.floor(id / 64), id % 64));
           if (k === "harvest") gain(s, 6);
         }
       }
@@ -1892,7 +1919,7 @@ function stream(r2, i) {
   let rev = -1, fields = -1, last = -10, bag = -1, seq = 0, force = true, old = {};
   return {
     input(m) {
-      if (!m || typeof m !== "object" || !["interact", "chest", "chat", "emote", "bag", "move", "walk", "portal", "farm", "seed", "buy", "travel", "train", "hunt", "wave", "sleep"].includes(m.op)) return;
+      if (!m || typeof m !== "object" || !["style", "interact", "chest", "chat", "emote", "bag", "move", "walk", "portal", "farm", "seed", "buy", "travel", "train", "hunt", "wave", "sleep"].includes(m.op)) return;
       if (m.op === "bag") {
         if (!Number.isSafeInteger(m.seq) || m.seq !== seq + 1) return;
         seq = m.seq;
@@ -2041,7 +2068,7 @@ if (db && !saved) {
 }
 var web = createServer((req, res) => {
   res.setHeader("Content-Type", "application/json");
-  res.end(JSON.stringify({ game: "Song Lam", version, online: r.online.size, capacity: 5, diagonal: rules.diagonal, storage: local2 ? "sandbox" : healthy ? "Neon" : "retry", lastSaved }));
+  res.end(JSON.stringify({ game: "Song Lam", version, online: r.online.size, capacity: 5, diagonal: rules.diagonal, pixelFX: 244, storage: local2 ? "sandbox" : healthy ? "Neon" : "retry", lastSaved }));
 });
 var wss = new WebSocketServer({ noServer: true, maxPayload: 4096, perMessageDeflate: false });
 web.on("upgrade", (req, socket, head) => {
