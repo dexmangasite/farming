@@ -499,4 +499,69 @@ body.touch #action{right:max(90px,calc(env(safe-area-inset-right) + 84px));botto
  #menu[data-mode=main] #intro h1{font-size:clamp(37px,7vw,61px)}
  #menu[data-mode=main] #menuBody{width:42%}
 }
+/* Giao diện cổ điển. Chân dung là nút thu gọn và mở rộng. */
+.classic :is(#ribbon,#fold,#quick,#saveShortcut,#zoom,#wide,#meter,.direction,.estate,.portalLabel),
+.classic .neighbor.self:not(.emoting){display:none!important}
+.classic #crew>:not(output),.classic #crew:not(:has(output:not(:empty))){display:none!important}
+.classic #dock{bottom:max(14px,env(safe-area-inset-bottom))}
+.classic #dock #hint{margin:0 auto 7px}
+.classic #vitals{top:146px}
+.classic #slots kbd{display:block}
+.classic #note{bottom:122px}
+.classic #pad{bottom:18px;left:16px}
+.classic #tools button{height:60px;width:62px}
+.classic #tools small{font-size:10px}
+.classic #tools img{height:71%;width:80%}
+.classic #dash{width:53px;height:48px;bottom:max(22px,env(safe-area-inset-bottom));right:max(27px,env(safe-area-inset-right))}
+.classic #interact{right:18px;bottom:90px}
+.classic #action{bottom:22px;right:95px}
+.classic #life .portrait:hover{filter:brightness(1.15)}
+.classic #place{min-width:201px}
+.classic #guide{top:88px}
+@media(max-width:850px),(max-height:540px){
+ .classic #tools button{width:min(9.9vw,47px);height:45px}
+ .classic #tools small{font-size:9px}
+ .classic #guide{top:75px}
+ .classic #place{min-width:153px}
+ .classic #vitals{top:111px}
+ .classic #dash{width:49px;right:12px;bottom:14px}
+ .classic #action{right:70px;bottom:14px}
+ .classic #dock{bottom:max(8px,env(safe-area-inset-bottom))}
+ .classic #interact{bottom:79px;right:10px}
+}
+@media(max-width:650px) and (orientation:portrait){
+ .classic #guide{top:127px}
+ .classic #vitals{top:162px}
+ .classic #dock{width:100%}
+ .classic #tools button{width:min(10.7vw,51px);height:48px}
+ .classic #pad{bottom:calc(var(--safe) + 92px)}
+ .classic #action,.classic #dash{bottom:calc(var(--safe) + 102px)}
+ .classic #interact{bottom:calc(var(--safe) + 172px)}
+}
+@media(max-height:450px) and (orientation:landscape){
+ .classic #tools button{width:min(7.4vw,43px);height:39px}
+ .classic #tools small{font-size:8px}
+ .classic #guide{top:66px}
+ .classic #vitals{top:91px}
+}
 
+#friends .welcome{display:flex;gap:14px;align-items:center;justify-content:center;color:#ffe7a9}
+#friends .welcome div{display:grid;text-align:center}
+#friends .welcome b{font:1000 37px/1 system-ui;letter-spacing:-1px;text-shadow:0 3px #ac602b,0 6px #482811}
+#friends .welcome span{font:900 12px system-ui;letter-spacing:3px;margin-top:7px;color:#ffc365}
+#friends .welcome img{height:66px;width:52px;object-fit:cover;object-position:left;image-rendering:pixelated}
+#friends form p{text-align:center;font-weight:700;color:#d1ecb0}
+#friends :is(input,select){font:600 16px system-ui;background:#17231a;color:#fff1d4;user-select:text;border:1px solid #917440;border-radius:5px}
+#friends select{width:75%}
+#friends form label{font-weight:700}
+#friends form button{font-size:16px;font-weight:900}
+#friends form button:hover{background:#ffdc92}
+#friends small{font-size:13px}
+#reconnect{position:fixed;inset:0;z-index:9999;background:#101709bd;color:#fff2c6;font-weight:700;display:grid;place-content:center;gap:15px;text-align:center}
+#reconnect button{width:auto;padding:8px}
+@media(max-height:480px){
+ #friends .welcome,#friends form small{display:none}
+ #friends article,#friends form{gap:7px}
+ #friends article{padding:10px 16px}
+ #friends :is(input,select,button){padding:7px}
+}

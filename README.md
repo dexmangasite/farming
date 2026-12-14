@@ -4,14 +4,20 @@
 
 ## Vào thế giới chung
 
-Chọn **Chơi online · Sông Lam**, chọn đúng tên Player đến Player 4 và nhập mật khẩu riêng. Mỗi người giữ một tài khoản. Mở cùng tài khoản trên máy khác sẽ ngắt phiên trước. Năm nhà cùng nằm trên một bản đồ. Dùng **M → Hẹn ở chợ** để gặp nhóm ngay. Máy chủ miễn phí có thể cần thời gian khởi động sau khi nghỉ.
+Chỉ có một thế giới chung cho tối đa 5 người. Chọn tên từ Player đến Player 4, nhập mật khẩu riêng và bấm **Vào Sông Lam**. Bạn có thể vào trước, bạn bè tham gia sau. Mỗi người giữ một tài khoản. Mở cùng tài khoản trên máy khác sẽ ngắt phiên trước. Năm nhà cùng nằm trên một bản đồ. Dùng **M → Hẹn ở chợ** để gặp nhóm ngay. Máy chủ miễn phí có thể cần thời gian khởi động sau khi nghỉ.
 
 Máy chủ chạy tại Singapore, cập nhật thế giới ở 60 bước mỗi giây và chuyển dữ liệu qua WebSocket 20 lần mỗi giây. Khi có người chơi, máy chủ tự lưu thế giới lên Neon mỗi 5 giây và lưu khi người chơi rời game. Thế giới tạm dừng khi không còn ai. Mở túi hoặc bảng tùy chọn khi online vẫn có thể bị quái đánh.
 
+## Đồng cỏ Life Crystal
+
+Chạm tên khu vực hoặc nhấn **M → Đồng cỏ Life Crystal**. Đi lên phía bắc, nhảy qua hàng rào và theo đường đất vào rừng. Ở nhiệm vụ 5/7, né vòng đỏ khi Hoàng tử Slime chuẩn bị tấn công. Thời tiết, giờ, quái và vị trí người chơi là trạng thái chung của máy chủ.
+
 ## Điều khiển
 
-- WASD hoặc phím mũi tên để đi. Nhấn Shift để né, Space để nhảy. Đi chéo nhanh bằng √2 lần đi thẳng. Điện thoại có joystick, nút Dùng, Né và nút tương tác theo vị trí.
-- **E** để tương tác, **I** mở túi, **U** dùng vật phẩm, **F** đổi tay phụ và **Q** thả vật phẩm. Chọn ô bằng 1–9 hoặc con lăn. Giữ chạm 0,4 giây hoặc nhấp phải để chia đồ. Nhấn Shift khi bấm để chuyển nhanh.
+- **H** hoặc chạm chân dung để đổi giữa HUD gọn và đầy đủ. Dùng **B** để chuyển giữa trồng trọt và chiến đấu. Khi HUD gọn, phím số chọn công cụ đang hiển thị.
+
+- WASD hoặc phím mũi tên để đi. Nhấn Shift để né, Space để nhảy. Đi chéo nhanh bằng 1,15 lần đi thẳng. Điện thoại có joystick, nút Dùng, Né và nút tương tác theo vị trí.
+- **E** để tương tác, **I** mở túi, **U** dùng vật phẩm, **F** đổi tay phụ và **Q** thả vật phẩm. Ở giao diện đầy đủ, chọn ô bằng 1–9 hoặc con lăn. Giữ chạm 0,4 giây hoặc nhấp phải để chia đồ. Nhấn Shift khi bấm để chuyển nhanh.
 - **B** đổi bộ làm nông và chiến đấu. Chọn công cụ rồi kéo qua ô ruộng. Hạ Slime và nhặt nhớt bón cho cây non để cây lớn nhanh gấp đôi. Bán nông sản trong **Túi → Chợ**.
 - **J** ném boomerang, **K** dùng Hỏa cầu, **Shift + 1–6** dùng chiêu đã gán. **C** xem nhân vật, **L** kỹ năng, **N** nhiệm vụ, **T** thành tựu, **P** tùy chỉnh.
 - **M** mở bản đồ. Đến tháp để dịch chuyển. Vào nhà, tìm tủ sách và thang xuống hầm. Tới Núi Ba Vì để leo đồi, đến Hang Đá để đào quặng. Cầm cuốc chim và giữ E hoặc nút đào. Đặt đuốc vào tay phụ để tăng ánh sáng.
@@ -21,7 +27,7 @@ Máy chủ chạy tại Singapore, cập nhật thế giới ở 60 bước mỗ
 
 Dùng trình duyệt hỗ trợ WebGL 2. Đồ họa HD‑2D dùng sprite pixel trong không gian 3D, bóng thời gian thực, ánh sáng ACES và hiệu ứng lấy nét theo chiều sâu. **Tùy chỉnh → Đồ họa** cho phép ưu tiên FPS. Ở chế độ tự động, game giảm độ phân giải, làm mờ và bóng theo tải máy.
 
-Chế độ luyện tập giữ bản lưu riêng trên trình duyệt. Dùng **Bản lưu · Neon** để xuất tệp hoặc sao lưu chế độ này bằng tài khoản email riêng. Tiến độ online được lưu tự động theo nhà. Tệp tải từ bảng online là bản dự phòng cá nhân, không dùng để ghi đè thế giới chung.
+Tiến độ tự lưu trên máy chủ theo từng nhà. Khi mất kết nối, game chờ kết nối lại vào cùng thế giới. Tải bản dự phòng cá nhân ở mục Tổ đội · Tài khoản. Tệp này chỉ dùng để lưu trữ.
 
 ## Tài nguyên
 
@@ -29,4 +35,4 @@ Chế độ luyện tập giữ bản lưu riêng trên trình duyệt. Dùng **
 - [Livestock](https://opengameart.org/content/livestock-0) của brooss, hình bò điều chỉnh tư thế, hướng và tỉ lệ theo [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - [Cat sprites](https://opengameart.org/content/cat-sprites) của Shepardskin, CC0, tách sáu khung hình và bỏ nền.
 - Cây trồng, đá và thực vật từ các bộ CraftPix 200380, 974061 và 141354. Các hình minh họa, nhân vật, Slime xanh và chiêu thức được tích hợp từ tài nguyên của dự án.
-- [Neon JS](https://github.com/neondatabase/neon-js) cho đăng nhập và lưu dữ liệu.
+- Máy chủ dùng Neon để lưu thế giới.
