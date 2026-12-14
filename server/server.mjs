@@ -93,7 +93,15 @@ var veins = [
 for (const [id, name, , , sale] of veins) if (!items[id]) item(id, "Qu\u1EB7ng " + name.toLowerCase(), id, "ore", 64, 1, 0, "Kho\xE1ng s\u1EA3n Hang \u0110\xE1.", { sale });
 for (const [id, n] of [["wisdom", 1], ["codex", 3]]) item(id, "S\xE1ch \u0111i\u1EC3m k\u1EF9 n\u0103ng +" + n, id, "pointBook", 16, n === 1 ? 2 : 4, 0, "Nh\u1EADn " + n + " \u0111i\u1EC3m k\u1EF9 n\u0103ng.", { grant: n, sale: 40 * n });
 for (const [id, skill] of [["pyro", "fire"], ["tide", "water"], ["storm", "wind"]]) item(id, "B\xED k\xEDp " + activeDefs[skill][0], id, "skillBook", 16, 3, 0, "H\u1ECDc ho\u1EB7c n\xE2ng 1 c\u1EA5p chi\xEAu.", { skill, sale: 50 });
+item("roots", "B\xED k\xEDp Nh\u1EF1a s\u1ED1ng", "wisdom", "skillBook", 16, 3, 0, "M\u1EDF ho\u1EB7c n\xE2ng Nh\u1EF1a s\u1ED1ng, b\u1ECF qua \u0111i\u1EC1u ki\u1EC7n h\u1ECDc.", { skill: "vitality", sale: 55 });
 recipes.push([["stone", "wood", "wood"], "pick", 1], [["wood", "coal"], "torch", 4], [["wood", "iron", "iron"], "ironPick", 1], [["copper", "goldOre"], "shard", 2]);
+var bossTrail = [
+  ["green", "Slime \u0111\u1ED3ng", 1, -1.25, -3.75],
+  ["fire", "Slime l\u1EEDa", 2, 1.4, -5.35],
+  ["ice", "Slime b\u0103ng", 3, -0.35, -9],
+  ["sky", "Ho\xE0ng t\u1EED Slime", 4, 0.72, -11.95],
+  ["king", "Vua Slime", 5, 0.25, -14.55]
+];
 var monsters = {
   meadow: { type: "green", name: "Slime c\u1ECF", lv: 2, hp: 32, atk: 10, speed: 1.7, respawn: 42, loot: [["wood", 0.55], ["blade", 0.06], ["wisdom", 0.04]] },
   cellar: { type: "ice", name: "B\xF3ng \u0111\xEAm", lv: 3, hp: 45, atk: 13, speed: 1.9, respawn: 55, loot: [["coal", 0.75], ["red", 0.25], ["tide", 0.08]] },
@@ -105,7 +113,7 @@ var treasures = {
   wood: [18, "wood", "torch", "wisdom"],
   iron: [38, "iron", "ironPick", "tide"],
   ancient: [85, "goldOre", "codex", "storm", "star"],
-  shelf: [0, "pyro", "wisdom"]
+  shelf: [0, "pyro", "wisdom", "roots"]
 };
 var errands = [["cellar", "M\u1EDF r\u01B0\u01A1ng \u1EDF t\u1EA7ng h\u1EA7m", 1, 18], ["read", "H\u1ECDc t\u1EEB b\xED k\xEDp", 1, 20], ["iron", "Khai th\xE1c qu\u1EB7ng s\u1EAFt", 5, 60], ["peak", "Leo l\xEAn \u0111\u1ED3i Ba V\xEC", 1, 25]];
 
@@ -305,9 +313,9 @@ function use(s, i) {
   if (d.grant || d.skill) {
     if (d.grant) s.points += d.grant;
     else {
-      const rank = s.skills[d.skill] || 0;
-      if (rank >= rules.skillCap) return "K\u1EF9 n\u0103ng \u0111\xE3 \u0111\u1EA1t c\u1EA5p t\u1ED1i \u0111a";
-      s.skills[d.skill] = rank + 1;
+      const passive = !!passiveDefs[d.skill], ranks = passive ? s.bag.passive : s.skills, rank = ranks[d.skill] || 0;
+      if (rank >= (passive ? 3 : rules.skillCap)) return "K\u1EF9 n\u0103ng \u0111\xE3 \u0111\u1EA1t c\u1EA5p t\u1ED1i \u0111a";
+      ranks[d.skill] = rank + 1;
       if (s.explore) s.explore.read++;
     }
     if (!--o.count) a[i] = null;
@@ -743,13 +751,7 @@ function spell(s, key, rank = s.skills[key]) {
   return { power: Math.round(s.p.atk * ratio * (1 + rules.powerStep * r2)), cost: Math.max(0, mp - r2), cd: +(time * (1 - rules.cooldownStep * r2) * 100 / s.p.haste).toFixed(2), range: range2 * (1 + r2 * rules.rangeStep) };
 }
 var damage = (power, armor) => Math.max(1, Math.round(power * 30 / (30 + armor)));
-var roster = [
-  ["green", "Slime \u0111\u1ED3ng", 1, -1.25, -3.75],
-  ["fire", "Slime l\u1EEDa", 2, 1.4, -5.35],
-  ["ice", "Slime b\u0103ng", 3, -0.35, -9],
-  ["sky", "Ho\xE0ng t\u1EED Slime", 4, 0.72, -11.95],
-  ["king", "Vua Slime", 5, 0.25, -14.55]
-];
+var roster = bossTrail;
 function enemies(round) {
   return roster.map(([type, name, base2, x, z], id) => {
     const level = Math.min(24, base2 + 2 * round), boss = id === 4;
@@ -1514,8 +1516,14 @@ function newGame(walls2) {
   const gems = [[-1.42, 5.1], [0.3, 1.45], [-1.4, -3.4], [2, -6.2]].map(([x, z]) => ({ x, z }));
   const s = { p, cat, cam, cows, gems, money: 0, disc: null, time: 0, win: false, jumps: 0 };
   begin(s);
+  function overlaps(w, x, z, y) {
+    if (y >= w.h) return false;
+    const dx = Math.max(0, Math.abs(x - w.x) - w.w * 0.5), dz = Math.max(0, Math.abs(z - w.z) - w.d * 0.5);
+    const dy = Math.max(0, y + 0.25 - w.h);
+    return dx * dx + dz * dz + dy * dy < 0.0625;
+  }
   function blocked(x, z, y) {
-    return walls2.some((w) => Math.abs(x - w.x) < w.w * 0.5 + 0.25 && Math.abs(z - w.z) < w.d * 0.5 + 0.25 && w.h > y);
+    return walls2.some((w) => overlaps(w, x, z, y));
   }
   function motion(dt, input) {
     const { p: p2, cam: cam2, cat: cat2 } = s;
@@ -1537,7 +1545,7 @@ function newGame(walls2) {
     else if (p2.vy < 0) {
       p2.vy = 0;
       if (!p2.walk) {
-        const w = walls2.find((w2) => Math.abs(p2.x - w2.x) < w2.w * 0.5 + 0.25 && Math.abs(p2.z - w2.z) < w2.d * 0.5 + 0.25 && w2.h > height);
+        const w = walls2.find((w2) => overlaps(w2, p2.x, p2.z, height));
         const edge = w.z + (p2.z >= w.z ? 1 : -1) * (w.d * 0.5 + 0.26);
         if (!blocked(p2.x, edge, 0)) p2.z = edge;
       }
@@ -1680,6 +1688,7 @@ function room(walls2, users, saved2) {
     };
   }
   function leave(i) {
+    if (states[i].bag.slots[45]) perform(states[i], "settle", []);
     online.delete(i);
     inputs[i] = { x: 0, z: 0 };
     states[i].p.walk = false;
@@ -1867,7 +1876,7 @@ function room(walls2, users, saved2) {
 
 // sync.mjs
 var keys = "explore rocks p cat time cows enemies drops lv xp points money skills quest won round kills gel crop gems found remote jumped fireKill win crossed jumps cd dash evade pops events workPose disc flame blast effects raiders path peers chest chat".split(" ");
-var version = "lam4";
+var version = "lam5";
 function receive(raw, max = 4096) {
   if (typeof raw !== "string" || raw.length > max) return null;
   try {
@@ -1906,6 +1915,8 @@ function stream(r2, i) {
         }
       }
       delete v.land.fields;
+      const signals = r2.states[i].signals;
+      if (signals?.length) out.signals = signals.splice(0);
       if (force || bag !== v.bag.rev) {
         out.bag = v.bag;
         bag = v.bag.rev;
@@ -1917,6 +1928,10 @@ function stream(r2, i) {
           old[k] = x;
           out[k] = v[k] ?? null;
         }
+      }
+      if (v.p.walk || !old.rest || time - old.rest > 0.18) {
+        out.p = v.p;
+        old.rest = time;
       }
       return JSON.stringify(out);
     }
@@ -1986,6 +2001,14 @@ var walls = JSON.parse(readFileSync(new URL("./walls.json", import.meta.url), "u
 var db = local2 ? null : await storage(process.env.WORLD_SECRET);
 var saved = await db?.load();
 var r = room(walls, names, saved);
+for (const s of r.states) {
+  s.signals = [];
+  s.signal = (name, value) => {
+    if (!["lost", "harvest", "strike", "break"].includes(name)) return;
+    if (s.signals.length >= 24) s.signals.shift();
+    s.signals.push([name, name === "strike" ? { crit: value.crit } : value]);
+  };
+}
 var busy = false;
 var dirty = false;
 var healthy = true;
@@ -2057,8 +2080,12 @@ wss.on("connection", (ws) => {
     }
     if (pending.get(i)?.ws !== ws) return;
     if (m.op === "ping" && Number.isFinite(m.t)) return ws.send(JSON.stringify({ pong: m.t }));
-    link.input(m);
-    dirty = true;
+    try {
+      link.input(m);
+      dirty = true;
+    } catch {
+      ws.close(4008);
+    }
   });
   ws.on("close", () => {
     clearTimeout(timeout);
