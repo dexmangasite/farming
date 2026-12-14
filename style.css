@@ -227,3 +227,9 @@ dialog footer{color:#b5bfa8;font-size:12px;background:#171c18;padding:10px 18px}
 #saves #who{overflow-wrap:anywhere}
 @media(max-width:540px){#wide{right:12px;bottom:267px;width:36px;height:36px}}
 @media(max-height:500px){#wide{right:10px;bottom:112px;width:33px;height:33px}}
+#saveShortcut{position:fixed;z-index:3;display:flex;gap:5px;align-items:center;right:64px;bottom:130px;padding:7px 9px;height:39px;width:auto;border:1px solid #ffda93;border-radius:6px;background:#271f19ed;color:#ffe5a9;font:700 12px system-ui;box-shadow:0 2px 4px #171d1499}
+#saveShortcut svg{width:20px;height:20px}
+.overlook #saveShortcut{display:none}
+@media(max-width:540px){#saveShortcut{right:12px;bottom:309px;width:36px;height:36px;padding:7px;font-size:0;gap:0}}
+@media(max-height:500px){#saveShortcut{right:49px;bottom:112px;height:33px}}
+

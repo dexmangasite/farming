@@ -7,7 +7,7 @@ Bản chơi đơn của Farming · Slime Defender. Khám phá thung lũng, chăm
 - Dùng WASD, phím mũi tên hoặc cần ảo để đi. Shift để né, Space để nhảy.
 - B đổi bộ công cụ. Chọn 1–4 rồi kéo qua ô ruộng để gieo, tưới, bón nhớt hoặc thu hoạch. R mở chợ hạt khi đang làm nông.
 - M mở bản đồ, V xem toàn cảnh. Tới tháp để dịch chuyển.
-- Bấm tên địa điểm ở trên cùng rồi chọn **Bản lưu** để tải tệp, mở tệp hoặc đăng nhập và lưu lên Neon. Khi đổi máy, đăng nhập cùng tài khoản rồi chọn **Khôi phục**.
+- Bấm biểu tượng đám mây **Bản lưu** ở bên phải màn hình để tải tệp, mở tệp hoặc đăng nhập và lưu lên Neon. Khi đổi máy, đăng nhập cùng tài khoản rồi chọn **Khôi phục**.
 
 Trình duyệt tự lưu cục bộ mỗi 3 giây. Bản trên Neon chỉ thay đổi khi bạn chọn lưu lên mạng. Đăng xuất vẫn giữ tiến độ trong trình duyệt. Đây là bản thử nghiệm, không dùng lại mật khẩu quan trọng.
 
