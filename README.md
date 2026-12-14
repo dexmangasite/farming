@@ -1,15 +1,27 @@
 # Farming · Thung lũng Sông Lam
 
-[Chơi trên trình duyệt](https://dexmangasite.github.io/farming/)
+[Chơi trên trình duyệt](https://dexmangasite.github.io/farming/) · [Trạng thái máy chủ](https://songlam-farming.onrender.com/)
 
-Bản chơi đơn của Farming · Slime Defender. Khám phá thung lũng, chăm hai thửa ruộng 8 × 8 và bảo vệ mùa màng khỏi Slime. Dùng trình duyệt có WebGL 2.
+## Vào thế giới chung
 
-- Dùng WASD, phím mũi tên hoặc cần ảo để đi. Shift để né, Space để nhảy.
-- B đổi bộ công cụ. Chọn 1–4 rồi kéo qua ô ruộng để gieo, tưới, bón nhớt hoặc thu hoạch. R mở chợ hạt khi đang làm nông.
-- M mở bản đồ, V xem toàn cảnh. Tới tháp để dịch chuyển.
-- Bấm biểu tượng đám mây **Bản lưu** ở bên phải màn hình để tải tệp, mở tệp hoặc đăng nhập và lưu lên Neon. Khi đổi máy, đăng nhập cùng tài khoản rồi chọn **Khôi phục**.
+Chọn **Chơi online · Sông Lam**, chọn đúng tên Player đến Player 4 và nhập mật khẩu riêng. Mỗi người giữ một tài khoản. Mở cùng tài khoản trên máy khác sẽ ngắt phiên trước. Năm nhà cùng nằm trên một bản đồ. Dùng **M → Hẹn ở chợ** để gặp nhóm ngay. Máy chủ miễn phí có thể cần thời gian khởi động sau khi nghỉ.
 
-Trình duyệt tự lưu cục bộ mỗi 3 giây. Bản trên Neon chỉ thay đổi khi bạn chọn lưu lên mạng. Đăng xuất vẫn giữ tiến độ trong trình duyệt. Đây là bản thử nghiệm, không dùng lại mật khẩu quan trọng.
+Máy chủ chạy tại Singapore, cập nhật thế giới ở 60 bước mỗi giây và chuyển dữ liệu qua WebSocket 20 lần mỗi giây. Khi có người chơi, máy chủ tự lưu thế giới lên Neon mỗi 5 giây và lưu khi người chơi rời game. Thế giới tạm dừng khi không còn ai. Mở túi hoặc bảng tùy chọn khi online vẫn có thể bị quái đánh.
+
+## Điều khiển
+
+- WASD hoặc phím mũi tên để đi. Nhấn Shift để né, Space để nhảy. Đi chéo nhanh bằng √2 lần đi thẳng. Điện thoại có joystick, nút Dùng, Né và nút tương tác theo vị trí.
+- **E** để tương tác, **I** mở túi, **U** dùng vật phẩm, **F** đổi tay phụ và **Q** thả vật phẩm. Chọn ô bằng 1–9 hoặc con lăn. Giữ chạm 0,4 giây hoặc nhấp phải để chia đồ. Nhấn Shift khi bấm để chuyển nhanh.
+- **B** đổi bộ làm nông và chiến đấu. Chọn công cụ rồi kéo qua ô ruộng. Hạ Slime và nhặt nhớt bón cho cây non để cây lớn nhanh gấp đôi. Bán nông sản trong **Túi → Chợ**.
+- **J** ném boomerang, **K** dùng Hỏa cầu, **Shift + 1–6** dùng chiêu đã gán. **C** xem nhân vật, **L** kỹ năng, **N** nhiệm vụ, **T** thành tựu, **P** tùy chỉnh.
+- **M** mở bản đồ. Đến tháp để dịch chuyển. Vào nhà, tìm tủ sách và thang xuống hầm. Tới Núi Ba Vì để leo đồi, đến Hang Đá để đào quặng. Cầm cuốc chim và giữ E hoặc nút đào. Đặt đuốc vào tay phụ để tăng ánh sáng.
+- Mở **Chat → Rương** để gửi hoặc lấy đồ. Chọn ô túi rồi chọn ô rương còn trống. Dùng nút mặt cười để gửi biểu cảm.
+
+## Hình ảnh và dữ liệu
+
+Dùng trình duyệt hỗ trợ WebGL 2. Đồ họa HD‑2D dùng sprite pixel trong không gian 3D, bóng thời gian thực, ánh sáng ACES và hiệu ứng lấy nét theo chiều sâu. **Tùy chỉnh → Đồ họa** cho phép ưu tiên FPS. Ở chế độ tự động, game giảm độ phân giải, làm mờ và bóng theo tải máy.
+
+Chế độ luyện tập giữ bản lưu riêng trên trình duyệt. Dùng **Bản lưu · Neon** để xuất tệp hoặc sao lưu chế độ này bằng tài khoản email riêng. Tiến độ online được lưu tự động theo nhà. Tệp tải từ bảng online là bản dự phòng cá nhân, không dùng để ghi đè thế giới chung.
 
 ## Tài nguyên
 
